@@ -1,5 +1,6 @@
 local ADDON, ns = ...
 local driver = CreateFrame("Frame")
+local initialized = false
 
 -- Modules are loaded by the TOC before this entry point. Initialize saved
 -- settings first, then dictionaries, UI and chat hooks in that order.
@@ -30,7 +31,9 @@ driver:SetScript("OnEvent", function(_, event, name)
 		ns.Chat:Initialize()
 		ns.Session:Initialize()
 		ns.RegisterCommands()
-	elseif ns.db then
+		-- Loading dictionaries can fire ADDON_LOADED before the UI exists.
+		initialized = true
+	elseif initialized then
 		ns.Chat:HandleEvent(event)
 		if event == "PLAYER_LOGIN" then
 			driver:UnregisterEvent(event)

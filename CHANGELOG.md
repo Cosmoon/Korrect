@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.9 — 2026-12-15
+
+- Fixed a startup error that could occur when Korrect loaded an enabled language dictionary before the chat correction panel was ready.
+
 ## 1.0.8 — 2026-11-17
 
 - Whisper Messenger: spelling checks, autocorrect and word completion work in its message box again. Since Whisper Messenger 2.1.6 Korrect no longer recognized the box and stayed inactive there without an error.
